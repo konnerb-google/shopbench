@@ -1,0 +1,66 @@
+name: ShopBench CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-test-and-validate:
+    name: Ruff Lint, Pytest, MCP Smoke & ADK Eval Schema Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Create virtual environment & install dependencies
+        run: |
+          uv venv .venv
+          uv pip install --python .venv/bin/python -e ".[dev]"
+
+      - name: Run Ruff linter (enforces zero bare print() in shopbench/)
+        run: .venv/bin/ruff check .
+
+      - name: Validate JSON catalog & ADK EvalSet / EvalConfig schemas
+        run: |
+          .venv/bin/python -c "
+          import json
+          from pathlib import Path
+          from google.adk.evaluation.eval_config import EvalConfig
+          from google.adk.evaluation.eval_set import EvalSet
+
+          catalog = json.loads(Path('shopbench/data/hardware_catalog.json').read_text(encoding='utf-8'))
+          assert len(catalog['items']) >= 30, 'Expected 30+ catalog SKUs'
+
+          EvalConfig.model_validate_json(Path('eval/test_config.json').read_text(encoding='utf-8'))
+          EvalSet.model_validate_json(Path('eval/shopbench_golden.evalset.json').read_text(encoding='utf-8'))
+          EvalSet.model_validate_json(Path('eval/shopbench_smoke.test.json').read_text(encoding='utf-8'))
+
+          from shopbench.ui.sample_blueprints import list_preset_showcases
+          sku_map = {it['sku']: it for it in catalog['items']}
+          for preset in list_preset_showcases():
+              for line in preset['blueprint']['bill_of_materials']:
+                  assert line['sku'] in sku_map, f\"Ungrounded SKU in preset: {line['sku']}\"
+          "
+
+      - name: Run MCP Hardware Catalog server smoke test
+        run: |
+          .venv/bin/python -c "
+          import asyncio
+          from shopbench.mcp_server.hardware_catalog_mcp import search_hardware_and_lumber_catalog
+          res = asyncio.run(search_hardware_and_lumber_catalog(query='cedar', indoor_or_outdoor='outdoor'))
+          assert res['status'] == 'success' and res['match_count'] >= 2
+          "
+
+      - name: Run deterministic pytest suite
+        run: .venv/bin/pytest -v

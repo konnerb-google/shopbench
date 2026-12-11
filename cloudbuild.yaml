@@ -1,0 +1,27 @@
+# Google Cloud Build CI/CD Pipeline for ShopBench (Pillar 5, Criterion 18)
+steps:
+  - name: "python:3.12-slim"
+    id: "lint-and-unit-tests"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        pip install --no-cache-dir uv &&
+        uv venv .venv &&
+        uv pip install --python .venv/bin/python -e ".[dev]" &&
+        .venv/bin/ruff check . &&
+        .venv/bin/pytest -v
+
+  - name: "gcr.io/cloud-builders/docker"
+    id: "build-production-image"
+    args:
+      - "build"
+      - "-t"
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/shopbench/shopbench:${SHORT_SHA}"
+      - "."
+
+substitutions:
+  _REGION: "us-central1"
+
+options:
+  logging: CLOUD_LOGGING_ONLY

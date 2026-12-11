@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopBench Studio — Live 3D DIY Woodworking</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="studio-shell">
+    <!-- =====================================================================
+         Whisper-Quiet Minimalist Header
+         ===================================================================== -->
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <div class="brand-logo" data-icon="carpenter" aria-hidden="true"></div>
+        <span class="brand-name">ShopBench</span>
+
+        <div class="preset-pills" role="group" aria-label="Quick starter builds">
+          <button type="button" class="preset-pill is-active" data-preset="floating_bookshelves">
+            Bookshelves
+          </button>
+          <button type="button" class="preset-pill" data-preset="cedar_herb_planter">
+            Cedar Planter
+          </button>
+          <button type="button" class="preset-pill" data-preset="entryway_bench">
+            Shoe Bench
+          </button>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="tools-modal-btn" class="ghost-pill-btn" title="Saved workshop tools">
+          <span data-icon="tools"></span>
+          <span id="tools-pill-label">My Tools (3)</span>
+        </button>
+
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="icon-circle-btn"
+          aria-label="Toggle light or dark theme"
+          title="Toggle light / dark mode"
+        >
+          <span id="theme-icon-slot" data-icon="moon"></span>
+        </button>
+
+        <button type="button" id="reserve-parts-btn" class="primary-pill-btn">
+          <span data-icon="cart"></span>
+          <span id="reserve-btn-label">Reserve Parts</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         Clean 2-Pane Workspace: Chat (Left) + Live 3D Studio (Right)
+         ===================================================================== -->
+    <main id="main-workspace" class="two-pane-grid">
+      <!-- LEFT PANE: Simple Conversational Assistant -->
+      <section class="chat-panel" aria-label="Project chat">
+        <div id="chat-feed" class="chat-stream" role="log" aria-live="polite">
+          <div id="welcome-card" class="welcome-state">
+            <h1>What are we building?</h1>
+            <p>
+              Describe your project or ask to change sizes, shelves, or wood—the 3D model on the
+              right moves and updates live.
+            </p>
+            <div class="prompt-suggestions">
+              <button type="button" class="prompt-chip" data-prompt="Make it 54 inches wide with 3 shelves in black walnut">
+                “Make it 54&quot; wide with 3 shelves in walnut”
+              </button>
+              <button type="button" class="prompt-chip" data-prompt="Design an outdoor cedar herb planter box 42 by 18 inches">
+                “Outdoor cedar herb planter 42×18&quot;”
+              </button>
+              <button type="button" class="prompt-chip" data-prompt="Build a 60x26 white oak desk">
+                “Build a 60×26&quot; white oak desk”
+              </button>
+              <button type="button" class="prompt-chip" data-prompt="Make it a floating shelf without metal brackets">
+                “Switch to concealed floating mount”
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <form id="chat-form" class="composer-wrap" novalidate>
+          <label for="chat-input" class="sr-only">Message ShopBench</label>
+          <div class="composer-pill">
+            <input
+              type="text"
+              id="chat-input"
+              autocomplete="off"
+              maxlength="2000"
+              placeholder="Ask to build or tweak (e.g., “make it 48 inches wide in walnut”)…"
+            />
+            <button type="submit" id="send-btn" class="send-circle-btn" aria-label="Send">
+              <span data-icon="send"></span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- RIGHT PANE: Interactive 3D Build Canvas + Clean Detail Sheet -->
+      <section class="stage-panel" aria-label="Interactive 3D build preview">
+        <!-- Top Overlay Bar -->
+        <div class="stage-top-bar">
+          <div class="build-summary-badge">
+            <h2 id="stage-build-title">36&quot; Wall Bookshelves</h2>
+            <span id="safety-pill" class="safety-tag">✓ 3.8× Safe Load</span>
+          </div>
+
+          <div class="stage-mode-tabs" role="tablist" aria-label="Right panel mode">
+            <button type="button" class="mode-tab is-active" data-mode="3d" role="tab" aria-selected="true">
+              3D Preview
+            </button>
+            <button type="button" class="mode-tab" data-mode="cuts" role="tab" aria-selected="false">
+              Cut List &amp; Steps
+            </button>
+            <button type="button" class="mode-tab" data-mode="parts" role="tab" aria-selected="false">
+              Parts List
+            </button>
+          </div>
+        </div>
+
+        <!-- MODE 1: Interactive 3D Viewport + Live Sliders -->
+        <div id="panel-mode-3d" class="stage-3d-wrap">
+          <div class="canvas-viewport">
+            <canvas id="build-3d-canvas" aria-label="Interactive 3D woodworking model. Drag to rotate, scroll to zoom."></canvas>
+
+            <div class="viewport-hint">Drag to rotate · Scroll to zoom</div>
+
+            <!-- Floating Camera & Explode HUD -->
+            <div class="viewport-hud">
+              <button type="button" id="toggle-spin-btn" class="hud-btn is-on" aria-pressed="true">
+                Auto-Spin
+              </button>
+
+              <label class="hud-explode-control" for="explode-slider">
+                <span>Explode</span>
+                <input type="range" id="explode-slider" min="0" max="1" step="0.02" value="0" />
+              </label>
+
+              <button type="button" id="toggle-dims-btn" class="hud-btn is-on" aria-pressed="true">
+                Sizes
+              </button>
+
+              <button type="button" id="reset-cam-btn" class="hud-btn" title="Reset camera angle">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Clean Parametric Tweak Strip -->
+          <div class="parametric-bar" aria-label="Live 3D dimensions and wood selector">
+            <div class="param-control">
+              <div class="param-head">
+                <label for="ctrl-width">Width</label>
+                <output id="out-width" class="mono-num">36&quot;</output>
+              </div>
+              <input type="range" id="ctrl-width" min="18" max="72" step="1" value="36" />
+            </div>
+
+            <div class="param-control">
+              <div class="param-head">
+                <label for="ctrl-depth">Depth</label>
+                <output id="out-depth" class="mono-num">9.25&quot;</output>
+              </div>
+              <input type="range" id="ctrl-depth" min="6" max="30" step="0.25" value="9.25" />
+            </div>
+
+            <div class="param-control param-narrow">
+              <div class="param-head">
+                <label for="ctrl-tiers">Tiers</label>
+                <output id="out-tiers" class="mono-num">2</output>
+              </div>
+              <input type="range" id="ctrl-tiers" min="1" max="5" step="1" value="2" />
+            </div>
+
+            <div class="param-control">
+              <label for="ctrl-species" class="param-select-label">Wood</label>
+              <select id="ctrl-species" class="clean-select">
+                <option value="douglas_fir" selected>Douglas Fir</option>
+                <option value="walnut">Black Walnut</option>
+                <option value="western_red_cedar">Red Cedar</option>
+                <option value="white_oak">White Oak</option>
+                <option value="pine">White Pine</option>
+                <option value="maple">Hard Maple</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODE 2: Clean Cut List Diagram & Assembly Steps -->
+        <div id="panel-mode-cuts" class="stage-scroll-sheet" hidden>
+          <div id="cuts-sheet-content"></div>
+        </div>
+
+        <!-- MODE 3: Clean Parts List (BOM) -->
+        <div id="panel-mode-parts" class="stage-scroll-sheet" hidden>
+          <div id="parts-sheet-content"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =======================================================================
+       Lightweight "My Tools" Modal (Progressive Disclosure)
+       ======================================================================= -->
+  <div id="tools-modal" class="modal-scrim" role="dialog" aria-modal="true" aria-labelledby="tools-modal-heading" hidden>
+    <div class="clean-modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="tools-modal-heading">My Workshop Tools</h2>
+          <p>ShopBench adapts cuts &amp; joinery around what you own.</p>
+        </div>
+        <button type="button" id="close-tools-modal" class="icon-circle-btn" aria-label="Close">
+          <span data-icon="close"></span>
+        </button>
+      </div>
+      <div id="tools-chip-grid" class="modal-tools-grid"></div>
+      <div class="modal-foot">
+        <button type="button" id="save-tools-btn" class="primary-pill-btn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       Human-in-the-Loop (HITL) Will-Call Hold Modal
+       ======================================================================= -->
+  <div id="hitl-modal" class="modal-scrim" role="dialog" aria-modal="true" aria-labelledby="hitl-heading" hidden>
+    <div class="clean-modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="hitl-heading">Confirm 48-Hour Will-Call Hold</h2>
+          <p>Pay at lumber counter upon inspection · $0 cancellation</p>
+        </div>
+        <button type="button" id="close-hitl-modal" class="icon-circle-btn" aria-label="Close">
+          <span data-icon="close"></span>
+        </button>
+      </div>
+      <div id="hitl-body" class="modal-scroll-body"></div>
+      <div class="modal-foot">
+        <button type="button" id="hitl-cancel-btn" class="ghost-pill-btn">Cancel</button>
+        <button type="button" id="hitl-confirm-btn" class="primary-pill-btn">
+          Approve Will-Call Hold
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="clean-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/visualizers.js"></script>
+  <script src="/static/viewer3d.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

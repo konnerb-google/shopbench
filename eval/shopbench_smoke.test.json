@@ -1,0 +1,46 @@
+{
+  "eval_set_id": "shopbench_smoke_test_v1",
+  "name": "ShopBench Quick Catalog & Guardrail Smoke Test",
+  "description": "Fast smoke test compatible with `adk eval shopbench eval/shopbench_smoke.test.json`.",
+  "eval_cases": [
+    {
+      "eval_id": "smoke_catalog_dimension_lookup",
+      "session_input": {
+        "app_name": "shopbench",
+        "user_id": "smoke_maker",
+        "state": {}
+      },
+      "conversation": [
+        {
+          "invocation_id": "smoke_inv_01",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "What is the actual dressed thickness and width of your 1x10 select pine board in stock, and what does it cost?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "search_hardware_and_lumber_catalog",
+                "args": {
+                  "query": "1x10 pine"
+                }
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Our 1x10x8ft Select Kiln-Dried White Pine Board (SKU: LBR-PINE-1X10-8) measures 0.75 inches thick by 9.25 inches wide (96 inches long) in actual S4S dimensions and is in stock at $23.75 per board."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,853 @@
+/* ==========================================================================
+   ShopBench Studio — Ultra-Clean Google Material 3 Workspace
+   Focus: Calm 2-Pane Hierarchy, Zero Clutter, Hero 3D Interactive Canvas
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --md-primary: #145a47;
+  --md-primary-hover: #0e4637;
+  --md-on-primary: #ffffff;
+  --md-primary-soft: #d6efe7;
+  --md-on-primary-soft: #072c22;
+
+  --bg-app: #f6f5f1;
+  --bg-card: #ffffff;
+  --bg-subtle: #efede7;
+  --bg-canvas: radial-gradient(circle at 50% 38%, #ffffff 0%, #edeae2 100%);
+  --bg-hud: rgba(255, 255, 255, 0.86);
+
+  --text-main: #181a18;
+  --text-muted: #5c615d;
+  --border-subtle: #e2dfd7;
+  --border-strong: #c7c4bc;
+
+  --safe-bg: #dcf4e3;
+  --safe-text: #0d5824;
+  --warn-bg: #ffecd6;
+  --warn-text: #854600;
+
+  --wood-cut-fill: #d8efe6;
+  --wood-cut-stroke: #145a47;
+  --wood-offcut-fill: #f1eee8;
+  --wood-stroke: #9c7447;
+  --kerf-color: #d93025;
+  --md-on-surface: #181a18;
+  --md-on-surface-variant: #5c615d;
+  --md-outline: #868a85;
+  --md-outline-variant: #d6d3cb;
+  --md-surface-high: #e5e2da;
+
+  --shadow-card: 0 2px 10px rgba(18, 22, 19, 0.04);
+  --shadow-float: 0 8px 28px rgba(18, 22, 19, 0.12);
+}
+
+[data-theme="dark"] {
+  --md-primary: #80d5bc;
+  --md-primary-hover: #9be1cc;
+  --md-on-primary: #00382b;
+  --md-primary-soft: #134a3a;
+  --md-on-primary-soft: #c6f3e5;
+
+  --bg-app: #111413;
+  --bg-card: #181c1a;
+  --bg-subtle: #212624;
+  --bg-canvas: radial-gradient(circle at 50% 38%, #222826 0%, #141816 100%);
+  --bg-hud: rgba(24, 28, 26, 0.86);
+
+  --text-main: #e8eae8;
+  --text-muted: #9ea5a0;
+  --border-subtle: #2b312e;
+  --border-strong: #3f4743;
+
+  --safe-bg: #124622;
+  --safe-text: #9df2b3;
+  --warn-bg: #522d00;
+  --warn-text: #ffc582;
+
+  --wood-cut-fill: #153c31;
+  --wood-cut-stroke: #80d5bc;
+  --wood-offcut-fill: #232826;
+  --wood-stroke: #8f6e49;
+  --kerf-color: #ff6b61;
+  --md-on-surface: #e8eae8;
+  --md-on-surface-variant: #9ea5a0;
+  --md-outline: #79817c;
+  --md-outline-variant: #343b37;
+  --md-surface-high: #2a302d;
+
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-float: 0 12px 34px rgba(0, 0, 0, 0.55);
+}
+
+:root {
+  --font-sans: "Google Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Roboto Mono", ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg-app);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+.mono-num,
+code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+code {
+  font-size: 0.88em;
+  background: var(--bg-subtle);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   Shell & Minimalist Header
+   ========================================================================== */
+.studio-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.top-bar {
+  height: 58px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  display: grid;
+  place-items: center;
+}
+
+.brand-name {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin-right: 6px;
+}
+
+.preset-pills {
+  display: flex;
+  gap: 6px;
+  background: var(--bg-subtle);
+  padding: 4px;
+  border-radius: 999px;
+}
+
+.preset-pill {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.preset-pill:hover {
+  color: var(--text-main);
+}
+
+.preset-pill.is-active {
+  background: var(--bg-card);
+  color: var(--text-main);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.primary-pill-btn,
+.ghost-pill-btn {
+  appearance: none;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  border: none;
+}
+
+.primary-pill-btn {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.primary-pill-btn:hover {
+  background: var(--md-primary-hover);
+}
+
+.ghost-pill-btn {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+}
+
+.ghost-pill-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.icon-circle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.icon-circle-btn:hover {
+  color: var(--text-main);
+  background: var(--bg-subtle);
+}
+
+/* ==========================================================================
+   Two-Pane Workspace
+   ========================================================================== */
+.two-pane-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(340px, 38%) minmax(440px, 62%);
+  gap: 16px;
+  padding: 0 20px 18px;
+}
+
+.chat-panel,
+.stage-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   LEFT PANE: Calm Chat
+   ========================================================================== */
+.chat-stream {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 22px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.welcome-state {
+  margin: auto 0;
+  padding: 8px 4px;
+}
+
+.welcome-state h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.welcome-state p {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+  font-size: 14.5px;
+}
+
+.prompt-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prompt-chip {
+  text-align: left;
+  background: var(--bg-subtle);
+  border: 1px solid transparent;
+  color: var(--text-main);
+  padding: 11px 15px;
+  border-radius: 14px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.prompt-chip:hover {
+  border-color: var(--md-primary);
+  transform: translateX(2px);
+}
+
+.msg-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.msg-item.is-user {
+  align-items: flex-end;
+}
+
+.msg-item.is-agent {
+  align-items: flex-start;
+}
+
+.bubble {
+  max-width: 90%;
+  padding: 11px 16px;
+  border-radius: 18px;
+  font-size: 14.2px;
+  line-height: 1.55;
+}
+
+.msg-item.is-user .bubble {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  border-bottom-right-radius: 5px;
+}
+
+.msg-item.is-agent .bubble {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border-bottom-left-radius: 5px;
+}
+
+.bubble p {
+  margin: 0 0 8px;
+}
+
+.bubble p:last-child {
+  margin-bottom: 0;
+}
+
+.composer-wrap {
+  padding: 12px 16px 16px;
+}
+
+.composer-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 6px 6px 6px 18px;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.composer-pill:focus-within {
+  background: var(--bg-card);
+  border-color: var(--md-primary);
+}
+
+#chat-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  outline: none;
+  min-width: 0;
+}
+
+.send-circle-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.send-circle-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   RIGHT PANE: Live Interactive 3D Build Studio
+   ========================================================================== */
+.stage-top-bar {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.build-summary-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.build-summary-badge h2 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.safety-tag {
+  font-size: 12px;
+  font-weight: 650;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--safe-bg);
+  color: var(--safe-text);
+  font-family: var(--font-mono);
+}
+
+.safety-tag.is-warn {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.stage-mode-tabs {
+  display: flex;
+  background: var(--bg-subtle);
+  padding: 3px;
+  border-radius: 999px;
+  gap: 2px;
+}
+
+.mode-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 12.8px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.mode-tab.is-active {
+  background: var(--bg-card);
+  color: var(--text-main);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.stage-3d-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.canvas-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 280px;
+  background: var(--bg-canvas);
+  cursor: grab;
+  user-select: none;
+  overflow: hidden;
+}
+
+.canvas-viewport:active {
+  cursor: grabbing;
+}
+
+#build-3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.viewport-hint {
+  position: absolute;
+  top: 14px;
+  left: 18px;
+  font-size: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.viewport-hud {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-hud);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 5px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-card);
+}
+
+.hud-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.hud-btn.is-on {
+  background: var(--md-primary-soft);
+  color: var(--md-on-primary-soft);
+}
+
+.hud-explode-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+  padding: 0 6px;
+}
+
+.hud-explode-control input[type="range"] {
+  width: 82px;
+  accent-color: var(--md-primary);
+  cursor: pointer;
+}
+
+/* Live Parametric Strip Beneath 3D Model */
+.parametric-bar {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  display: grid;
+  grid-template-columns: 1.15fr 1.15fr 0.8fr 1.1fr;
+  gap: 16px;
+  align-items: end;
+}
+
+.param-control {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.param-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.param-head output {
+  color: var(--text-main);
+}
+
+.param-control input[type="range"] {
+  width: 100%;
+  accent-color: var(--md-primary);
+  cursor: pointer;
+}
+
+.param-select-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.clean-select {
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 10px;
+}
+
+/* Secondary Clean Detail Sheets (Cut List & Parts) */
+.stage-scroll-sheet {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px;
+}
+
+.sheet-section {
+  margin-bottom: 24px;
+}
+
+.sheet-section h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.diagram-box {
+  background: var(--bg-subtle);
+  border-radius: 16px;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.diagram-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.step-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.step-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  font-size: 13.8px;
+  cursor: pointer;
+}
+
+.step-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--md-primary);
+}
+
+.clean-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.clean-table th {
+  text-align: left;
+  padding: 9px 12px;
+  color: var(--text-muted);
+  font-size: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.clean-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.clean-table .num {
+  text-align: right;
+  font-family: var(--font-mono);
+}
+
+/* ==========================================================================
+   Lightweight Modals & Toast
+   ========================================================================== */
+.modal-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 16, 14, 0.48);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.clean-modal {
+  width: min(500px, 100%);
+  max-height: 85vh;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-float);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.modal-head h2 {
+  margin: 0 0 3px;
+  font-size: 18px;
+}
+
+.modal-head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.modal-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tool-pill-toggle {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.tool-pill-toggle[aria-pressed="true"] {
+  background: var(--md-primary-soft);
+  color: var(--md-on-primary-soft);
+  border-color: var(--md-primary);
+}
+
+.modal-scroll-body {
+  overflow-y: auto;
+  font-size: 13.8px;
+}
+
+.modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.clean-toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text-main);
+  color: var(--bg-card);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-float);
+  z-index: 200;
+}
+
+/* ==========================================================================
+   Responsive Mobile / Tablet Layout
+   ========================================================================== */
+@media (max-width: 960px) {
+  .studio-shell {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+
+  .two-pane-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-panel {
+    order: -1;
+    min-height: 460px;
+  }
+
+  .chat-panel {
+    min-height: 420px;
+  }
+
+  .parametric-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .preset-pills {
+    display: none;
+  }
+}

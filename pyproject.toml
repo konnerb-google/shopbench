@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "shopbench"
+version = "1.0.0"
+description = "ShopBench — Weekend DIY & Woodworking Project Engineer (ADK-Python Multi-Agent Application)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "ShopBench Makers Engineering" },
+]
+dependencies = [
+    "google-adk>=1.14.0",
+    "mcp>=1.6.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "aiosqlite>=0.20.0",
+    "sqlalchemy[asyncio]>=2.0.30",
+    "greenlet>=3.0.0",
+    "opentelemetry-api>=1.25.0",
+    "opentelemetry-sdk>=1.25.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.25.0",
+    "google-cloud-secret-manager>=2.20.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.7",
+    "ruff>=0.5.0",
+]
+cloud = [
+    "opentelemetry-exporter-gcp-trace>=1.7.0",
+]
+
+[project.scripts]
+shopbench-cli = "shopbench.runner:main"
+shopbench-mcp = "shopbench.mcp_server.hardware_catalog_mcp:main"
+shopbench-ui = "shopbench.ui.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["shopbench"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = [".venv", "data", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "T20"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["T20"]
